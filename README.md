@@ -2,7 +2,7 @@
 
 [English](#english) · [中文](#中文)
 
-Cross-platform **Cursor Agent Skill** for disk space cleanup on **Windows, macOS, and Linux**. Auto-detects all local volumes — no hardcoded C:/D:.
+Cross-platform disk cleanup skill for **Cursor Agent** and **Claude Code** on **Windows, macOS, and Linux**. Auto-detects all local volumes — no hardcoded C:/D:.
 
 ---
 
@@ -26,24 +26,24 @@ Cross-platform **Cursor Agent Skill** for disk space cleanup on **Windows, macOS
 
 ### 安装
 
-**Windows（Cursor）：**
+**Cursor：**
 
-```powershell
-git clone git@github.com:Wong-F/Disk-Space-Cleaner.git
-cd Disk-Space-Cleaner
-powershell -ExecutionPolicy Bypass -File .\install.ps1
-```
-
-**macOS / Linux（Cursor）：**
-
-```bash
-git clone git@github.com:Wong-F/Disk-Space-Cleaner.git
-cd Disk-Space-Cleaner
-bash install.sh
-# 覆盖安装：bash install.sh --force
-```
+| OS | 命令 |
+|----|------|
+| Windows | `powershell -ExecutionPolicy Bypass -File .\install.ps1` |
+| macOS / Linux | `bash install.sh`（覆盖：`--force`） |
 
 安装目标：`~/.cursor/skills/disk-space-cleanup/`
+
+**Claude Code：**
+
+```bash
+git clone https://github.com/Wong-F/Disk-Space-Cleaner.git
+cd Disk-Space-Cleaner
+bash install-claude.sh    # 安装到 ~/.claude/skills/（覆盖：--force）
+```
+
+Claude Code 中将 `AskQuestion` 替换为 `AskUserQuestion`，详见 `references/claude-compat.md`。
 
 ### 使用
 
@@ -56,16 +56,13 @@ Agent 会先 **list-volumes** 列出本机所有卷，再让你多选。
 ### 一键安装 Prompt（Cursor · 中文）
 
 ```
-请从 git@github.com:Wong-F/Disk-Space-Cleaner.git 克隆仓库，根据当前 OS 运行 install.ps1（Windows）或 install.sh（macOS/Linux），将 skill 安装到 ~/.cursor/skills/disk-space-cleanup/。安装后运行 list-volumes 脚本验证，并说明如何用 /disk-space-cleanup 调用。
+请从 https://github.com/Wong-F/Disk-Space-Cleaner.git 克隆仓库，根据当前 OS 运行 install.ps1（Windows）或 install.sh（macOS/Linux），将 skill 安装到 ~/.cursor/skills/disk-space-cleanup/。安装后运行 list-volumes 脚本验证，并说明如何用 /disk-space-cleanup 调用。
 ```
 
-### Claude Code 支持
+### 一键安装 Prompt（Claude Code · 中文）
 
-见 [`claude`](https://github.com/Wong-F/Disk-Space-Cleaner/tree/claude) 分支：
-
-```bash
-git checkout claude
-bash install-claude.sh    # 安装到 ~/.claude/skills/
+```
+请从 https://github.com/Wong-F/Disk-Space-Cleaner.git 克隆仓库，运行 install-claude.sh 安装到 ~/.claude/skills/disk-space-cleanup/，并说明 Claude Code 中用 AskUserQuestion 替代 AskQuestion。
 ```
 
 ### 仓库结构
@@ -74,9 +71,10 @@ bash install-claude.sh    # 安装到 ~/.claude/skills/
 Disk-Space-Cleaner/
 ├── SKILL.md
 ├── README.md
-├── install.ps1 / install.sh
+├── install.ps1 / install.sh / install-claude.sh
 ├── references/
 │   ├── platform-detection.md
+│   ├── claude-compat.md
 │   ├── scan-targets-windows-system.md
 │   ├── scan-targets-windows-data.md
 │   ├── scan-targets-macos.md
@@ -87,13 +85,6 @@ Disk-Space-Cleaner/
     ├── scan-volume.ps1 / scan-volume.sh
     └── scan-drive.ps1          # 兼容旧参数
 ```
-
-### 分支
-
-| 分支 | 说明 |
-|------|------|
-| `main` | Cursor Skill（本分支） |
-| `claude` | Claude Code Skill 适配（AskUserQuestion、安装路径） |
 
 ### 许可证
 
@@ -107,33 +98,34 @@ Disk-Space-Cleaner/
 
 - **Auto-detect** all local volumes (drive letters or mount points)
 - Risk-tiered reports: **🟢 low / 🟡 medium / 🔴 high**
-- **AskQuestion** multi-select workflow
+- **AskQuestion** / **AskUserQuestion** multi-select workflow (Cursor / Claude Code)
 - **One-click safe cleanup** and **migrate-other** (move data to any larger local volume)
 - Before/after space summary
 
 ### Requirements
 
-Windows + PowerShell, or macOS/Linux + bash, plus Cursor Agent with Shell access.
+Windows + PowerShell, or macOS/Linux + bash, plus Cursor Agent or Claude Code with shell access.
 
 ### Installation
 
-**Windows:**
+**Cursor:**
 
-```powershell
-git clone git@github.com:Wong-F/Disk-Space-Cleaner.git
-cd Disk-Space-Cleaner
-powershell -ExecutionPolicy Bypass -File .\install.ps1
-```
-
-**macOS / Linux:**
-
-```bash
-git clone git@github.com:Wong-F/Disk-Space-Cleaner.git
-cd Disk-Space-Cleaner
-bash install.sh
-```
+| OS | Command |
+|----|---------|
+| Windows | `powershell -ExecutionPolicy Bypass -File .\install.ps1` |
+| macOS / Linux | `bash install.sh` (overwrite: `--force`) |
 
 Install target: `~/.cursor/skills/disk-space-cleanup/`
+
+**Claude Code:**
+
+```bash
+git clone https://github.com/Wong-F/Disk-Space-Cleaner.git
+cd Disk-Space-Cleaner
+bash install-claude.sh    # ~/.claude/skills/ (overwrite: --force)
+```
+
+See `references/claude-compat.md` for AskUserQuestion mapping.
 
 ### Usage
 
@@ -146,24 +138,14 @@ The agent runs **list-volumes** first, then lets you pick volumes and cleanup it
 ### One-click install prompt (Cursor · English)
 
 ```
-Clone git@github.com:Wong-F/Disk-Space-Cleaner.git, run install.ps1 on Windows or install.sh on macOS/Linux to install into ~/.cursor/skills/disk-space-cleanup/, verify with list-volumes, and explain how to invoke /disk-space-cleanup.
+Clone https://github.com/Wong-F/Disk-Space-Cleaner.git, run install.ps1 on Windows or install.sh on macOS/Linux to install into ~/.cursor/skills/disk-space-cleanup/, verify with list-volumes, and explain how to invoke /disk-space-cleanup.
 ```
 
-### Claude Code
+### One-click install prompt (Claude Code · English)
 
-See the [`claude` branch](https://github.com/Wong-F/Disk-Space-Cleaner/tree/claude):
-
-```bash
-git checkout claude
-bash install-claude.sh    # installs to ~/.claude/skills/
 ```
-
-### Branches
-
-| Branch | Purpose |
-|--------|---------|
-| `main` | Cursor Agent skill |
-| `claude` | Claude Code adaptations |
+Clone https://github.com/Wong-F/Disk-Space-Cleaner.git, run install-claude.sh to install into ~/.claude/skills/disk-space-cleanup/, and note AskUserQuestion replaces AskQuestion in Claude Code.
+```
 
 ### License
 
