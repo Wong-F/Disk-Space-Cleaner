@@ -10,11 +10,15 @@ metadata:
   author: Wong-F
   version: "1.1.0"
   repository: https://github.com/Wong-F/Disk-Space-Cleaner
-compatibility: 需要 Shell 工具；Windows 用 PowerShell，macOS/Linux 用 bash；删除/迁移需 AskQuestion 确认。
+compatibility: >-
+  Claude Code：AskUserQuestion + Bash；Cursor：AskQuestion + Shell。
+  安装见 install-claude.sh（Claude）或 install.ps1/install.sh（Cursor）。
 disable-model-invocation: true
 ---
 
 # Disk Space Cleanup（磁盘空间清理）
+
+> **Claude Code**：将下文所有 `AskQuestion` 替换为 **AskUserQuestion**（`multiSelect: true/false`）。详见 [references/claude-compat.md](references/claude-compat.md)。
 
 跨平台本地卷空间诊断与交互式清理。**核心流程：检测 OS → 枚举卷 → 分级报告 → 多选确认 → 执行 → 前后对比**。**核心流程：检测 OS → 枚举卷 → 分级报告 → 多选确认 → 执行 → 前后对比**。
 
